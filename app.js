@@ -461,7 +461,7 @@ const E = (() => {
             ]
           : [
               `Your ${it} got more expensive`,
-              `It went up ${x}%. You now need ${rs(o.T)}, and you’re heading for ${sh} less than that. Equity isn’t the answer: a fall now would be hard to refill.`,
+              `It went up ${x}%. You now need ${rs(o.T)}, and you’re heading for ${sh} less than that. We’d keep it out of equity. If the market fell now, you’d struggle to make it back.`,
               `Aapka ${it} mehenga ho gaya`,
               `Price ${x}% badh gaya. Ab ${rs(o.T)} chahiye, aur aap ${sh} peeche ho. Equity mat try karo: abhi gira toh recover karna mushkil hoga.`,
             ];
@@ -474,36 +474,36 @@ const E = (() => {
               `Equity ${x}% gira. Ab ${rs(o.b)} bache hain. Safe jagah le jaane se aur nuksaan rukega, par saving badhani padegi.`,
             ]
           : [
-              `Markets fell ${x}%. Your plan didn’t.`,
+              `Markets fell ${x}%. Your plan is fine.`,
               `None of your ${it} money is in stocks. You can ignore the news today.`,
-              `Market ${x}% gira. Aapka plan nahi.`,
+              `Market ${x}% gira. Aapka plan theek hai.`,
               `Aapke ${it} ka paisa stocks mein nahi hai. Aaj ki news ignore karo.`,
             ];
       case 'rally':
         return v.split
           ? [
               'Lock in your market gain?',
-              `Equity is up ${x}% and you have ${rs(o.b)}. You can take the win and stop worrying about the market. You’d give up any further gains.`,
+              `Equity is up ${x}% and you have ${rs(o.b)}. You can move it to safety now and still buy on time. You’d miss any further gains.`,
               'Market ka profit lock karein?',
               `Equity ${x}% upar hai aur aapke paas ${rs(o.b)} hain. Profit lekar tension khatam. Par aage ka fayda chhodna padega.`,
             ]
           : [
               'Nothing to do',
-              `Markets are up ${x}%, but your plan never needed them. You’re still on time.`,
+              `Markets are up ${x}%. Your money isn’t in equity, and you’re still on time.`,
               quiet[1],
               `Market ${x}% upar hai, par aapke plan ko uski zaroorat hi nahi thi. Aap time par ho.`,
             ];
       case 'tip':
         return [
           `Your friend’s tip, on your money`,
-          `You have ${rs(o.b)}. If it all went into equity, this is what you’d have to save each month afterwards. Your friend could be right. Your plan gets you there either way.`,
+          `You have ${rs(o.b)}. If it all went into equity, this is what you’d have to save each month afterwards. Your friend may be right, but your current plan doesn’t need the extra risk.`,
           `Dost ki tip, aapke paison par`,
-          `Aapke paas ${rs(o.b)} hain. Sab equity mein daala toh har mahine itna bachana padega. Dost sahi ho sakta hai. Par aapka plan waise bhi pahuncha dega.`,
+          `Aapke paas ${rs(o.b)} hain. Sab equity mein daala toh har mahine itna bachana padega. Dost sahi ho sakta hai, par aapke plan ko itne risk ki zaroorat nahi.`,
         ];
       case 'job':
         return [
           `Pause. You can still get there.`,
-          `Stop saving for ${x} month${x > 1 ? 's' : ''} and look after yourself first. When pay restarts, you’d be ${sh} short, and that’s fixable.`,
+          `Stop saving for ${x} month${x > 1 ? 's' : ''} and cover your own expenses first. When your salary restarts, you’d be ${sh} short, and you can still fix that.`,
           `Ruk jao. Goal ab bhi possible hai.`,
           `${x} mahine saving band karo, pehle khud ko sambhalo. Salary wapas aane par ${sh} kam padenge, aur woh theek ho sakta hai.`,
         ];
@@ -534,13 +534,13 @@ const E = (() => {
         return !big
           ? [
               quiet[0],
-              `The RBI made news, but it costs you about ${rs(Math.max(0, o.need - o.A))} a month. We’ll look at it in your next review.`,
+              `The RBI cut rates. For you that’s about ${rs(Math.max(0, o.need - o.A))} a month. We’ll look at it in your next review.`,
               quiet[1],
               `RBI ki news badi hai, par aapko sirf ${rs(Math.max(0, o.need - o.A))} mahine ka farak hai. Agle review mein dekhenge.`,
             ]
           : [
-              `Lower rates have caught up with you`,
-              `Your debt fund is earning less, so you’d be ${sh} short.`,
+              `Your debt fund is earning less`,
+              `Rates have been cut, so you’d be ${sh} short.`,
               `Rate cut ka asar dikh raha hai`,
               `Debt fund kam kama raha hai, isliye ${sh} kam padenge.`,
             ];
@@ -549,7 +549,7 @@ const E = (() => {
           `Nice. Want your ${it} sooner?`,
           o.early
             ? `Put in ${rs(x)} more a month and you could buy it in month ${o.early}. Or keep the raise. You’re on track either way.`
-            : `You’re on track already. The extra gives you a cushion.`,
+            : `You’re on track already. The extra can stay as a cushion.`,
           `Badhiya! ${it} jaldi chahiye?`,
           o.early
             ? `${rs(x)} zyada daalo toh month ${o.early} mein le sakte ho. Ya raise apne paas rakho. Dono theek hain.`
