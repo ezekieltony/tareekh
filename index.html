@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tareekh</title>
+    <meta
+      name="description"
+      content="A working goal planner for first-time earners. Set a goal, see if you will get there, then test a price jump, market fall or friend’s tip."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='4' width='28' height='26' rx='6' fill='%2304b488'/%3E%3Cpath d='M9 19l5 5 9-10' fill='none' stroke='white' stroke-width='3.4'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="w">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="2" y="4" width="28" height="26" rx="6" fill="#04b488" />
+            <rect x="2" y="4" width="28" height="8" rx="4" fill="#00795a" />
+            <path
+              d="M9 21l5 5 9-10"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Tareekh
+        </div>
+        <div class="tabs">
+          <span class="on">Goals</span
+          ><a href="screens.html" style="color: var(--mut); text-decoration: none">App screens</a>
+        </div>
+        <form class="find" id="find">
+          <label for="say" hidden>What are you saving for?</label
+          ><textarea
+            id="say"
+            rows="1"
+            aria-label="What are you saving for?"
+            autocomplete="off"
+            placeholder="Bike in 2 years, 1.2 lakh, 40k saved, 3k a month"
+          ></textarea
+          ><button id="parse">Add goal</button>
+        </form>
+        <span class="me" id="av" aria-hidden="true">A</span>
+        <p id="read" role="status"></p>
+      </div>
+    </nav>
+    <main class="w page">
+      <div>
+        <div class="crumb">
+          <span>Goals</span><span id="cr"></span><button id="aarav">Load Aarav</button
+          ><button id="riya">Load Riya</button>
+        </div>
+        <div class="gh">
+          <span class="ic"
+            ><svg
+              width="28"
+              height="28"
+              viewBox="0 0 28 28"
+              fill="none"
+              stroke="#04b488"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 25V4M7 5h14l-4 5 4 5H7" /></svg
+          ></span>
+          <h1 id="h1"></h1>
+        </div>
+        <div class="tag" id="tag"></div>
+        <div class="fig"><b id="vf"></b><span class="mut" id="vp"></span></div>
+        <svg id="ch" role="img" aria-label="Savings against the price of the goal, month by month"></svg>
+        <div class="key" id="key"></div>
+        <div class="pills" id="chips" role="group" aria-label="What could happen"></div>
+        <div class="ctl" id="ctl"></div>
+      </div>
+      <div class="low">
+        <div class="sec">
+          <h2>Where the money is</h2>
+          <div class="list" id="mix"></div>
+        </div>
+        <div class="sec">
+          <h2>Your decisions</h2>
+          <ul class="list" id="log"></ul>
+        </div>
+        <div class="sec">
+          <h2>About this demo</h2>
+          <p class="mut sm">
+            The maths is live and follows the same rules as the deck. The AI is simulated: goals are read by
+            word matching and messages are templates. No Groww account, live price or real money is connected,
+            and this isn’t investment advice. Tareekh is a student concept by Vijayi for PMx 2027, not a Groww
+            product. Savings account at 3% a year; taxes, fees and exit loads ignored.
+          </p>
+        </div>
+      </div>
+      <aside class="pan" id="pan">
+        <div class="pt">
+          <button id="tp" aria-pressed="true">MY PLAN</button
+          ><button id="tw" aria-pressed="false">WHAT IF</button>
+        </div>
+        <form class="pb" id="form">
+          <div class="f">
+            <label for="item">Goal</label><span><input id="item" autocomplete="off" /></span>
+          </div>
+          <div class="f">
+            <label for="P">Price today</label><span>₹<input id="P" inputmode="numeric" /></span>
+          </div>
+          <div class="f">
+            <label for="n">Buy in (months)</label><span><input id="n" inputmode="numeric" /></span>
+          </div>
+          <div class="f">
+            <label for="B">Saved so far</label><span>₹<input id="B" inputmode="numeric" /></span>
+          </div>
+          <div class="f">
+            <label for="M">Monthly amount</label><span>₹<input id="M" inputmode="numeric" /></span>
+          </div>
+          <div class="f">
+            <label for="S">Spare cash a month</label><span>₹<input id="S" inputmode="numeric" /></span>
+          </div>
+          <div class="f">
+            <label for="g">Price rise a year</label><span><input id="g" inputmode="decimal" />%</span>
+          </div>
+          <div class="f">
+            <label for="d">Debt fund return</label><span><input id="d" inputmode="decimal" />%</span>
+          </div>
+          <p class="sm" id="err" role="alert" style="color: var(--red)"></p>
+          <h2 id="vh"></h2>
+          <div id="fix" style="display: grid; gap: 8px"></div>
+          <button class="go" id="start" type="button"></button>
+        </form>
+        <div class="pb" id="wi" hidden>
+          <div class="f sm mut">
+            <span style="all: unset" id="mo"></span>
+            <div class="lang" role="group" aria-label="Language">
+              <button id="en" aria-pressed="true">English</button
+              ><button id="hi" aria-pressed="false">Hinglish</button>
+            </div>
+          </div>
+          <h2 id="sh"></h2>
+          <p id="sp"></p>
+          <div class="t" id="mv" hidden></div>
+          <div class="t" id="tab" hidden></div>
+          <div id="act" style="display: grid; gap: 8px"></div>
+          <p class="sm mut">
+            Advice from [SEBI-registered adviser]. Prepared with AI. Returns are not guaranteed.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
